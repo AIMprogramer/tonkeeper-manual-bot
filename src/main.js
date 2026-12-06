@@ -1,26 +1,31 @@
 import { TonConnectUI } from "@tonconnect/ui";
-import { Address, toNano } from "@ton/ton";
-import { Client, dexFactory } from "@ston-fi/sdk";
+import { Address, TonClient, toNano } from "@ton/ton";
+import { dexFactory } from "@ston-fi/sdk";
 import { StonApiClient } from "@ston-fi/api";
 
 const ALLOWED = "UQAYH5Et4bLNgegfxvQDaULqIg74jjFvxkxFcG44sqLnY0PQ";
 const USDT = "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs";
 const MAX_TRADE_USDT = 10;
 const SLIPPAGE = "0.01";
+const el = (id) => document.getElementById(id);
 const allowedFriendly = Address.parse(ALLOWED).toString({ urlSafe: true, bounceable: false });
-const api = new StonApiClient();
-const ton = new Client({ endpoint: "https://toncenter.com/api/v2/jsonRPC" });
 const manifestUrl = new URL("tonconnect-manifest.json", window.location.href).href;
 const tc = new TonConnectUI({ manifestUrl, buttonRootId: "tonconnect-button" });
-const el = (id) => document.getElementById(id);
 el("allowed").textContent = ALLOWED;
 let lastPrice = null;
+let api;
+let ton;
 
 function setStatus(message, kind = "warn") { el("status").className = kind; el("status").textContent = message; }
 function friendly(address) { return Address.parse(address).toString({ urlSafe: true, bounceable: false }); }
 function setReady(ready) { el("buy").disabled = !ready; el("sell").disabled = !ready; }
+function sdk() {
+  if (!api) api = new StonApiClient();
+  if (!ton) ton = new TonClient({ endpoint: "https://toncenter.com/api/v2/jsonRPC" });
+  return { api, ton };
+}
 async function quote(offerAddress, askAddress, offerUnits) {
-  return api.simulateSwap({ offerAddress, askAddress, offerUnits: String(offerUnits), slippageTolerance: SLIPPAGE });
+  return sdk().api.simulateSwap({ offerAddress, askAddress, offerUnits: String(offerUnits), slippageTolerance: SLIPPAGE });
 }
 async function refreshPrice() {
   try {
@@ -45,7 +50,7 @@ async function buyTon() {
     setStatus("در حال ساخت درخواست واقعی خرید؛ سپس Tonkeeper از تو تأیید می‌خواهد.");
     const sim = await quote(USDT, "ton", BigInt(MAX_TRADE_USDT * 1e6));
     const contracts = dexFactory(sim.router);
-    const router = ton.open(contracts.Router.create(sim.router.address));
+    const router = sdk().ton.open(contracts.Router.create(sim.router.address));
     const proxyTon = contracts.pTON.create(sim.router.ptonMasterAddress);
     const params = await router.getSwapJettonToTonTxParams({
       userWalletAddress: Address.parse(tc.account.address), offerJettonAddress: sim.offerAddress,
@@ -61,7 +66,7 @@ async function sellTon() {
     setStatus("در حال ساخت درخواست واقعی فروش؛ سپس Tonkeeper از تو تأیید می‌خواهد.");
     const sim = await quote("ton", USDT, toNano(String(MAX_TRADE_USDT / lastPrice)));
     const contracts = dexFactory(sim.router);
-    const router = ton.open(contracts.Router.create(sim.router.address));
+    const router = sdk().ton.open(contracts.Router.create(sim.router.address));
     const proxyTon = contracts.pTON.create(sim.router.ptonMasterAddress);
     const params = await router.getSwapTonToJettonTxParams({
       userWalletAddress: Address.parse(tc.account.address), offerAmount: sim.offerUnits,
