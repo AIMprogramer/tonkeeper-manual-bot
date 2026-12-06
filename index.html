@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TON / USDT – تأیید دستی</title>
+    <style>
+      body { max-width: 720px; margin: 36px auto; padding: 0 18px; background:#10151f; color:#edf2f7; font:16px system-ui,sans-serif; }
+      .card { background:#1b2432; border-radius:14px; padding:20px; margin:16px 0; } button { background:#238636; color:white; border:0; padding:12px 16px; border-radius:8px; font-weight:700; cursor:pointer; margin:5px; }
+      button.secondary { background:#315d97; } button:disabled { opacity:.45; cursor:not-allowed; } code { direction:ltr; display:block; overflow-wrap:anywhere; color:#91d5ff; } .warn { color:#ffcc66; } .error { color:#ff8b8b; } .ok { color:#86efac; }
+    </style>
+  </head>
+  <body>
+    <h1>ربات TON / USDT با تأیید Tonkeeper</h1>
+    <div class="card"><div id="tonconnect-button"></div><p id="wallet">کیف پول هنوز متصل نشده است.</p></div>
+    <div class="card">
+      <p>آدرس مجاز:</p><code id="allowed"></code>
+      <p id="status" class="warn">برای اتصال، دکمهٔ Tonkeeper را بزن. هر سواپ فقط پس از تأیید داخل کیف پول ارسال می‌شود.</p>
+    </div>
+    <div class="card">
+      <p>قیمت تقریبی ۱ TON: <strong id="price">—</strong> USDT</p>
+      <p>مقدار هر درخواست: حداکثر ۱۰ USDT. سقف سود روزانه وجود ندارد؛ سقف زیان روزانه باید پیش از تأیید توسط خودت رعایت شود.</p>
+      <button id="buy" class="secondary" disabled>خرید TON با ۱۰ USDT</button>
+      <button id="sell" disabled>فروش TON به ارزش ۱۰ USDT</button>
+      <p class="warn">قبل از تأیید Tonkeeper، مبلغ و قرارداد مقصد را بررسی کن. تراکنش بلاک‌چین برگشت‌ناپذیر است.</p>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
