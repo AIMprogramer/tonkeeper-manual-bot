@@ -1,6 +1,7 @@
-import { Buffer } from "buffer";
+(async () => {
+const { Buffer } = await import("buffer");
 if (!globalThis.Buffer) globalThis.Buffer = Buffer;
-import { TonConnectUI } from "@tonconnect/ui";
+const { TonConnectUI } = await import("@tonconnect/ui");
 
 const ALLOWED="UQAYH5Et4bLNgegfxvQDaULqIg74jjFvxkxFcG44sqLnY0PQ", USDT="EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs";
 const TRADE_USDT=10, SLIPPAGE="0.01", KEY="ton-bot-analysis-v1";
@@ -35,3 +36,4 @@ async function buy(auto=false){try{status(auto?"سیگنال خرید پیدا �
 async function sell(auto=false){try{if(!price)throw Error("قیمت آماده نیست.");status(auto?"سیگنال فروش پیدا شد؛ Tonkeeper برای تأیید باز می‌شود.":"ساخت درخواست فروش واقعی…");const{Address,TonClient,dexFactory,toNano}=await sdk(),sim=await quote("ton",USDT,toNano(String(TRADE_USDT/price)),c=dexFactory(sim.router),r=new TonClient({endpoint:"https://toncenter.com/api/v2/jsonRPC"}).open(c.Router.create(sim.router.address));const p=await r.getSwapTonToJettonTxParams({userWalletAddress:Address.parse(walletAddress),offerAmount:sim.offerUnits,minAskAmount:sim.minAskUnits,askJettonAddress:sim.askAddress,proxyTon:c.pTON.create(sim.router.ptonMasterAddress),queryId:Date.now()});await send(p);state.position="USDT";state.lastRequest=Date.now();save();status("درخواست فروش به Tonkeeper ارسال شد؛ وضعیت را داخل کیف پول بررسی کن.","ok");}catch(e){status("فروش ارسال نشد: "+e.message,"error");}}
 el("position").value=state.position;el("position").onchange=e=>{state.position=e.target.value;save();};el("buy").onclick=()=>buy(false);el("sell").onclick=()=>sell(false);
 tc.onStatusChange(async w=>{buttons(false);if(!w){walletAddress=null;el("wallet").textContent="کیف پول قطع شد.";return;}try{const{Address}=await sdk();if(Address.parse(w.account.address).toRawString()!==Address.parse(ALLOWED).toRawString())throw Error("آدرس مجاز نیست");walletAddress=w.account.address;el("wallet").textContent="کیف پول متصل شد: "+w.account.address;buttons(true);status("اتصال برقرار است. تحلیل هر یک دقیقه اجرا می‌شود.","ok");refresh();setInterval(refresh,60000);}catch(e){status("بررسی کیف پول انجام نشد: "+e.message,"error");}});
+})();
