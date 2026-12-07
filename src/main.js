@@ -1,5 +1,5 @@
 import { Buffer } from "buffer";
-globalThis.Buffer ??= Buffer;
+if (!globalThis.Buffer) globalThis.Buffer = Buffer;
 import { TonConnectUI } from "@tonconnect/ui";
 
 const ALLOWED="UQAYH5Et4bLNgegfxvQDaULqIg74jjFvxkxFcG44sqLnY0PQ", USDT="EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs";
