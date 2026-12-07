@@ -2,17 +2,13 @@
   "name": "tonkeeper-manual-bot",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build"
-  },
+  "scripts": { "dev": "vite", "build": "vite build" },
   "dependencies": {
     "@ston-fi/api": "^0.7.0",
     "@ston-fi/sdk": "^2.7.0",
     "@ton/ton": "^16.0.0",
-    "@tonconnect/ui": "^2.0.0"
+    "@tonconnect/ui": "^2.0.0",
+    "buffer": "^6.0.3"
   },
-  "devDependencies": {
-    "vite": "^6.0.0"
-  }
+  "devDependencies": { "vite": "^6.0.0" }
 }
